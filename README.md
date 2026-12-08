@@ -76,11 +76,13 @@ chmod +x install.sh
 ```
 
 Danach kannst du das Tray-Icon sofort starten (ab dem nächsten Login startet es automatisch):
+
 ```bash
 gdrive_tray.py &
 ```
 
 ### Deinstallation
+
 ```bash
 ./install.sh uninstall
 ```
