@@ -6,7 +6,7 @@ PartOf=graphical-session.target
 
 [Service]
 Type=notify
-ExecStartPre=/usr/bin/curl --silent --fail --head --max-time 5 https://www.googleapis.com/generate_204
+ExecStartPre=/usr/bin/bash -c 'if /usr/bin/curl --silent --fail --max-time 5 https://www.googleapis.com/generate_204; then echo "Netzwerk-Check erfolgreich (Google erreichbar)"; else echo "Netzwerk-Check fehlgeschlagen (keine Verbindung zu Google)" >&2; exit 1; fi'
 ExecStart=/usr/bin/rclone mount gdrive: "%h/GoogleDrive" \
   --vfs-cache-mode full \
   --vfs-cache-max-age 24h \
@@ -16,8 +16,6 @@ ExecStart=/usr/bin/rclone mount gdrive: "%h/GoogleDrive" \
   --dir-cache-time 5h \
   --poll-interval 30s \
   --drive-export-formats link.html \
-  --fast-list \
-  --drive-fast-list-bug-fix \
   --rc \
   --rc-addr 127.0.0.1:5572 \
   --rc-no-auth
